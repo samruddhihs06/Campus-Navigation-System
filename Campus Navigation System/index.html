@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Navigation System</title>
+
+  <!-- Leaflet: free, open-source map library -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Side panel (bottom panel on phones) -->
+    <aside id="panel">
+      <header class="panel-header">
+        <h1>Campus Navigation System</h1>
+        <p>Malnad College of Engineering, Hassan</p>
+      </header>
+
+      <div class="search-box">
+        <input id="search" type="search" placeholder="Search a place (e.g. CSE, canteen, library)" autocomplete="off" />
+      </div>
+
+      <div id="chips" class="chips" aria-label="Filter by category"></div>
+
+      <label class="toggle">
+        <input type="checkbox" id="showPaths" />
+        Show walkways
+      </label>
+
+      <label class="toggle">
+        <input type="checkbox" id="testMode" />
+        Test mode: tap the map to set my location
+      </label>
+
+      <p id="resultCount" class="result-count"></p>
+      <ul id="results" class="results"></ul>
+    </aside>
+
+    <!-- Map -->
+    <main id="mapWrap">
+      <div id="map"></div>
+
+      <!-- Live next instruction while walking (Step 5) -->
+      <div id="guidanceBanner" class="guidance-banner" role="status" aria-live="polite" hidden></div>
+
+      <!-- Place details card -->
+      <section id="details" class="details" hidden>
+        <button id="closeDetails" class="close-btn" aria-label="Close">&times;</button>
+        <span id="detailCategory" class="badge"></span>
+        <h2 id="detailName"></h2>
+        <dl>
+          <dt>Floor / location</dt><dd id="detailFloor"></dd>
+          <dt>Who can visit</dt><dd id="detailAccess"></dd>
+        </dl>
+        <label class="start-label" for="startSelect">Start from</label>
+        <select id="startSelect"></select>
+        <p id="locStatus" class="loc-status"></p>
+
+        <button id="navigateBtn" class="primary-btn">Navigate here</button>
+
+        <!-- Route summary, shown after "Navigate here" -->
+        <div id="routeInfo" class="route-info" hidden>
+          <div class="route-stats">
+            <div><strong id="routeDistance"></strong><span>distance</span></div>
+            <div><strong id="routeTime"></strong><span>walking</span></div>
+          </div>
+          <p id="routeVia" class="route-via"></p>
+          <ol id="directionsList" class="directions" hidden></ol>
+          <div class="route-buttons">
+            <button id="readDirections" class="secondary-btn">Read directions aloud</button>
+            <button id="clearRoute" class="secondary-btn">Clear route</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/walkways.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/routing.js"></script>
+  <script src="js/guidance.js"></script>
+  <script src="js/voice.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

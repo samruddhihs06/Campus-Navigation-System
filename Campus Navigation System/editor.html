@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Walkway Editor - Campus Navigation System</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .editor-panel { gap: 10px; overflow-y: auto; }
+    .steps { font-size: 13px; line-height: 1.55; padding-left: 18px; color: var(--text); }
+    .steps li { margin-bottom: 6px; }
+    .modes { display: flex; gap: 6px; }
+    .modes button { flex: 1; }
+    .mode-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .stats { font-size: 13px; color: var(--muted); }
+    .msg { font-size: 13px; padding: 8px 10px; border-radius: 8px; background: #e8f0fe; }
+    .msg.warn { background: #fcebeb; color: #791F1F; }
+    .msg:empty { display: none; }
+    .row { display: flex; gap: 6px; }
+    .row button { flex: 1; }
+    kbd { border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; font-size: 12px; }
+    #map.delete-mode { cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <aside id="panel" class="editor-panel">
+      <header class="panel-header">
+        <h1>Walkway Editor</h1>
+        <p>Draw the real roads and paths of the campus</p>
+      </header>
+
+      <ol class="steps">
+        <li><strong>Click a place dot</strong> (for example the Front Gate) to start a line from it.</li>
+        <li><strong>Click along the road</strong> on the satellite map. Each click adds a point and joins it to the previous one. Click at every bend and junction.</li>
+        <li><strong>Finish at a place dot</strong> (a building entrance) or on another line to join roads together.</li>
+        <li>Press <kbd>Esc</kbd> (or "Finish line") to stop, then start the next road.</li>
+        <li>When every place is connected, press <strong>Download walkways.js</strong> and put the file in the <code>js</code> folder.</li>
+      </ol>
+
+      <div class="modes">
+        <button id="modeDraw" class="secondary-btn mode-btn active">Draw</button>
+        <button id="modeDelete" class="secondary-btn mode-btn">Delete</button>
+      </div>
+
+      <div class="row">
+        <button id="finishLine" class="secondary-btn">Finish line (Esc)</button>
+        <button id="undo" class="secondary-btn">Undo (Ctrl+Z)</button>
+      </div>
+
+      <p id="stats" class="stats"></p>
+      <p id="msg" class="msg"></p>
+
+      <button id="check" class="secondary-btn">Check: are all places connected?</button>
+      <button id="clearDraft" class="secondary-btn">Remove the draft straight lines</button>
+      <button id="download" class="primary-btn">Download walkways.js</button>
+      <button id="resetAll" class="secondary-btn">Start again from the saved file</button>
+    </aside>
+
+    <main id="mapWrap">
+      <div id="map"></div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/walkways.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/routing.js"></script>
+  <script src="js/editor.js"></script>
+</body>
+</html>
